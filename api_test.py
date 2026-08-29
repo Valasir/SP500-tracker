@@ -1,9 +1,9 @@
 import requests
 import pandas as pd
 
-def nacti_data():
+def nacti_data(ticker):
     print("1. Getka na server")
-    url = "https://www.alphavantage.co/query?function=TIME_SERIES_DAILY&symbol=SPY&apikey=PJ6HHF67DMQPPYQZ"
+    url = f"https://www.alphavantage.co/query?function=TIME_SERIES_DAILY&symbol={ticker}&apikey=PJ6HHF67DMQPPYQZ"
     odpoved = requests.get(url)
     if odpoved.status_code == 200:
         print("2. Parsovani json")
