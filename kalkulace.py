@@ -75,7 +75,7 @@ denni_zmeny = cista_historie.pct_change().dropna()
 mesicni_volatilita = denni_zmeny.std() * np.sqrt(21)
 
 # --- KROK 2: Nastavení proměnných ---
-pocet_simulaci = 100
+pocet_simulaci = st.number_input("Zadej počet simulací pro Monte Carlo:", min_value=10, max_value=2000, value=100, step=10)
 posledni_cena = cista_historie.iloc[-1]  # Nyní bezpečně vezme poslední ZNÁMOU cenu (např. 31. srpna)
 posledni_datum = cista_historie.index[-1] # A její správné datum
 
@@ -91,7 +91,7 @@ for i in range(pocet_simulaci):
     for mesic in range(aktualni_mesic, 13):
         vynos, uspesnost = ziskej_sezonni_vynos(mesic)
         
-        hod = np.random.randint(1, 101)
+        hod = np.random.randint(1, pocet_simulaci + 1)
         sum_trhu = np.random.normal(0, mesicni_volatilita)
         
         if hod <= uspesnost:
