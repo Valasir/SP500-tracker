@@ -16,6 +16,6 @@ sezonnost = {
 }
 
 def ziskej_sezonni_vynos(mesic):
-    return sezonnost[mesic]["vynos"]
+    return sezonnost[mesic]["vynos"], sezonnost[mesic]["uspesnost"]
 
 
