@@ -3,7 +3,7 @@ import pandas as pd
 
 def nacti_data(ticker):
     print("1. Getka na server")
-    url = f"https://www.alphavantage.co/query?function=TIME_SERIES_DAILY&symbol={ticker}&apikey=PJ6HHF67DMQPPYQZ"
+    url = f"https://www.alphavantage.co/query?function=TIME_SERIES_DAILY&symbol={ticker}&apikey=YOUR_OWN_API_KEY" #add ur own api key
     odpoved = requests.get(url)
     if odpoved.status_code == 200:
         print("2. Parsovani json")

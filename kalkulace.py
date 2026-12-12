@@ -26,7 +26,6 @@ predikce = pocatecni_cena1 * (1 + (vynos_mesice / 100))
 
 
 if not data_tento_mesic.empty:
-    # Ujistíme se, že jdou dny od 1. do posledního
     data_tento_mesic = data_tento_mesic.sort_index(ascending=True)
     
     pocatecni_cena = data_tento_mesic['close'].iloc[0]
@@ -62,27 +61,24 @@ if df is not None:
 else:
     st.error("Nepodařilo se načíst data z API.")
 
-# --- KROK 1: Příprava volatility ---
+
 st.divider()
 st.subheader("Monte Carlo Simulace (100 scénářů do konce roku)")
 
-# Očištění dat: Předchozí kód přidal do tabulky budoucí měsíce, kde cena chybí (je NaN).
-# Pro výpočet Monte Carla i volatility musíme vzít jen skutečnou uzavřenou historii.
 cista_historie = df['close'].dropna()
 
-# Spočítáme historickou volatilitu z očištěných dat
 denni_zmeny = cista_historie.pct_change().dropna()
 mesicni_volatilita = denni_zmeny.std() * np.sqrt(21)
 
-# --- KROK 2: Nastavení proměnných ---
+
 pocet_simulaci = st.number_input("Zadej počet simulací pro Monte Carlo:", min_value=10, max_value=2000, value=100, step=10)
-posledni_cena = cista_historie.iloc[-1]  # Nyní bezpečně vezme poslední ZNÁMOU cenu (např. 31. srpna)
-posledni_datum = cista_historie.index[-1] # A její správné datum
+posledni_cena = cista_historie.iloc[-1]  
+posledni_datum = cista_historie.index[-1]
 
 vsechny_scenare = {}
 datuma_cesty = []
 
-# --- KROK 3: Hlavní výpočetní cyklus ---
+
 for i in range(pocet_simulaci):
     cena_v_simulaci = posledni_cena
     cesta_ceny = [cena_v_simulaci]
@@ -107,6 +103,6 @@ for i in range(pocet_simulaci):
 
     vsechny_scenare[f'Scénář {i+1}'] = cesta_ceny
 
-# --- KROK 4: Sestavení tabulky a vykreslení grafu ---
+
 df_simulace = pd.DataFrame(vsechny_scenare, index=datuma_cesty)
 st.line_chart(df_simulace)
